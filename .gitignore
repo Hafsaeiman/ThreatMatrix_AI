@@ -1,0 +1,20 @@
+# secrets (SOP-7.10)
+.env
+*.key
+secrets.json
+.streamlit/secrets.toml
+
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# large data: only the small sample is committed (SOP-11.4)
+data/raw/
+data/*.zip
+data/*.csv
+!data/sample_traffic.csv
+
+.DS_Store
