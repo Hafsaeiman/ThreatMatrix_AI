@@ -1,13 +1,46 @@
 #ThreatMatrix AI - one-page Streamlit app.
+
 import io
+import sys
+import importlib.util
+import traceback
 from pathlib import Path
 
-import joblib
+import streamlit as st
+
+# -------- JOBLIB DIAGNOSTIC --------
+st.write("### ThreatMatrix AI - Environment Diagnostic")
+
+st.write("Python version:", sys.version)
+st.write("Python executable:", sys.executable)
+
+try:
+    spec = importlib.util.find_spec("joblib")
+
+    if spec is None:
+        st.error("JOBLIB NOT FOUND: Python cannot locate joblib.")
+        st.write("Python paths:", sys.path)
+        st.stop()
+
+    st.success("JOBLIB FOUND!")
+    st.write("Joblib location:", spec.origin)
+
+    import joblib
+
+    st.success("JOBLIB IMPORTED SUCCESSFULLY!")
+    st.write("Joblib version:", joblib.__version__)
+
+except Exception:
+    st.error("JOBLIB IMPORT FAILED!")
+    st.code(traceback.format_exc())
+    st.stop()
+
+# -------- OTHER IMPORTS --------
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-import streamlit as st
 from sklearn.metrics import accuracy_score, f1_score
+
 
 st.set_page_config(page_title="ThreatMatrix AI", page_icon="🛡️", layout="wide", initial_sidebar_state="collapsed")
 LEVELS = ["Low", "Medium", "High"]
